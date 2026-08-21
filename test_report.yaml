@@ -1,0 +1,18 @@
+status: passed
+executed_in: sandbox_guest
+unit_and_component_tests:
+  command: node node_modules/vitest/vitest.mjs run
+  result: passed
+  test_files: 2
+  tests: 10
+production_build:
+  command: node node_modules/vite/bin/vite.js build
+  result: passed
+  output: dist/
+runtime_install_probe:
+  command: cd go-app && go run .
+  result: passed
+  output: go-hello-from-jail
+notes:
+  - Local storage error console output is expected and asserted as graceful fallback behavior.
+  - No backend/API exists in this static, client-side LLD scope.
